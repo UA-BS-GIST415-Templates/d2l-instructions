@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructions for Assignment 2-4: QGIS Mutant Team Analysis</title>
+    <link rel="stylesheet" href="https://coursemaker.arizona.edu/sites/default/files/shared/CourseMaker/Assets/Stylesheets/main-styles.css">
+</head>
+<body>
+<div class="uacm-container">
+<h1 class="uacm-text-center">Instructions for Assignment 2-4: QGIS Mutant Team Analysis</h1>
+
+<h2>Overview</h2>
+<p>This assignment applies intermediate GIS skills to a complete spatial analysis workflow using City of Tucson data. You will join tabular data to geographic features, reproject layers into an appropriate local coordinate system, perform a spatial join, and produce a professional choropleth map. This end-to-end workflow — from raw data to final map — mirrors what GIS analysts do in real projects.</p>
+<p><strong>You will:</strong></p>
+<ul>
+<li>Download City of Tucson spatial data</li>
+<li>Reproject layers to a local coordinate system (UTM Zone 12N)</li>
+<li>Join tabular data to a spatial layer</li>
+<li>Perform a spatial join and summarize results</li>
+<li>Produce a final choropleth map with proper cartographic elements</li>
+</ul>
+<hr>
+<h2>Tasks</h2>
+<h3>1] Accept the Assignment</h3>
+<p>Click the GitHub Classroom assignment link provided in D2L to get your personal copy of the repository.</p>
+<h3>2] Download the Required Data</h3>
+<p>You need two datasets for this assignment. Contact your instructor for download links if the datasets are not already in the repository, or download from the City of Tucson Open GIS Data Portal at <a href="https://gisdata.tucsonaz.gov">gisdata.tucsonaz.gov</a>.</p>
+<p>You will need:</p>
+<ul>
+<li><strong>City of Tucson Wards</strong> (polygon boundaries for the 6 city council wards)</li>
+<li><strong>A point or tabular dataset</strong> provided by the instructor (e.g., permits, service calls, or code violations by address)</li>
+</ul>
+<p>Save all data to a local folder on your computer.</p>
+<h3>3] Load and Explore Data in QGIS</h3>
+<ol>
+<li>Open a new QGIS project</li>
+<li>Load both datasets using <strong>Layer → Add Layer</strong></li>
+<li>Open the Attribute Table for each layer and identify:</li>
+</ol>
+<p>- The field you will use for the join (e.g., ward number, address, or census ID) - The numeric field you want to visualize in the final map</p>
+<h3>4] Reproject to UTM Zone 12N (EPSG:26912)</h3>
+<p>Geographic data downloaded from the web is often in WGS84 (EPSG:4326) — degrees of latitude/longitude. For analysis involving distances or areas within Tucson, you should work in a projected coordinate system.</p>
+<p>Reproject each layer to <strong>UTM Zone 12N, NAD83 (EPSG:26912)</strong>:</p>
+<ol>
+<li>Right-click the layer → <strong>Export → Save Features As</strong></li>
+<li>Set the CRS to <strong>EPSG:26912</strong></li>
+<li>Save to a new file</li>
+<li>Reload the reprojected file and verify the CRS shown in the bottom status bar</li>
+</ol>
+<blockquote style="border-left: 4px solid #ccc; margin: 1em 0; padding: 0.5em 1em; background: #f9f9f9;">
+<p><strong>Why EPSG:26912?</strong> This is the standard projected CRS for southern Arizona. It preserves distances and areas accurately for Tucson-area analysis. Do not use EPSG:4326 for spatial analysis — degree-based coordinates distort distances.</p>
+</blockquote>
+<h3>5] Perform a Spatial Join</h3>
+<p>Join the point data to the ward polygons so that each ward knows how many points fall within it:</p>
+<ol>
+<li>Open <strong>Processing Toolbox → Vector general → Join attributes by location (summary)</strong></li>
+<li>Set:</li>
+</ol>
+<p>- Input layer: Wards (polygons) - Join layer: Point data - Geometric predicate: <code>intersects</code> or <code>within</code> - Fields to summarize: the count field - Summaries: <code>count</code></p>
+<ol>
+<li>Run the tool and open the result's attribute table to verify the count column</li>
+</ol>
+<h3>6] Create a Choropleth Map</h3>
+<p>Style the joined wards layer by count:</p>
+<ol>
+<li>Open Layer Properties → Symbology</li>
+<li>Select <strong>Graduated</strong> renderer</li>
+<li>Column: the count field from the join</li>
+<li>Mode: Natural Breaks (Jenks) or Quantile</li>
+<li>Color ramp: choose one that communicates high vs. low values clearly (e.g., YlOrRd)</li>
+<li>Click <strong>Classify</strong> then <strong>Apply</strong></li>
+</ol>
+<h3>7] Create Your Final Map Layout</h3>
+<p>Open <strong>Project → New Print Layout:</strong></p>
+<ol>
+<li>Add a <strong>map frame</strong> showing Tucson wards with your choropleth</li>
+<li>Add a <strong>title</strong> describing what the map shows</li>
+<li>Add a <strong>legend</strong> with the count ranges and colors</li>
+<li>Add a <strong>scale bar</strong> and <strong>north arrow</strong></li>
+<li>Add a <strong>data source</strong> note</li>
+</ol>
+<p>Export as <code>map-tucson-wards.png</code>.</p>
+<h3>8] Submit via Pull Request</h3>
+<ol>
+<li>Create a branch named <code>assignment</code></li>
+<li>Add <code>map-tucson-wards.png</code> and a screenshot of your QGIS workspace (<code>screencap-qgis.png</code>)</li>
+<li>Commit and open a Pull Request from <code>assignment</code> → <code>main</code></li>
+</ol>
+<hr>
+<h2>Final Checklist</h2>
+<ul style="list-style: none; padding-left: 0;">
+<li><input type="checkbox" > Layers reprojected to EPSG:26912 and CRS verified <strong>(8 points)</strong></li>
+<li><input type="checkbox" > Spatial join completed with count field in the ward attribute table <strong>(10 points)</strong></li>
+<li><input type="checkbox" > <code>map-tucson-wards.png</code> — choropleth with title, legend, scale bar, north arrow <strong>(14 points)</strong></li>
+<li><input type="checkbox" > <code>screencap-qgis.png</code> — QGIS workspace showing layers panel and styled map <strong>(4 points)</strong></li>
+<li><input type="checkbox" > Pull Request open from <code>assignment</code> → <code>main</code> <strong>(4 points)</strong></li>
+</ul>
+<p><strong>Total: 40 Points</strong></p>
+<hr>
+<h2>Repository Contents</h2>
+<p><strong>Provided in the template when you accept the assignment:</strong></p>
+<pre style="white-space: pre-wrap; word-break: break-word;">    ├── README.md                           ← assignment reference
+    ├── Join-Attribs-location.md            ← guide — how to join by attribute
+    ├── PBF198-Secret_Mutant_Hero_Team.jpg  ← reference image
+    ├── field_calculator.png                ← reference — field calculator screenshot
+    ├── join by attribute.jpg               ← reference — attribute join example
+    ├── join_processing.png                 ← reference — processing join screenshot
+    └── sample_screenshot.png               ← reference — example final map</pre>
+<p>**Files you create/modify on your <code>assignment</code> branch:**</p>
+<pre style="white-space: pre-wrap; word-break: break-word;">    ├── map-tucson-wards.png  ← choropleth map with title, legend, scale, north arrow
+    └── screencap-qgis.png    ← QGIS workspace with styled layers</pre>
+<hr>
+<h2>Submission</h2>
+<p>Submit the URL of your Pull Request in the D2L submission folder.</p>
+</div>
+<script src="https://coursemaker.arizona.edu/sites/default/files/shared/CourseMaker/Assets/Scripts/custom-script.js"></script>
+</body>
+</html>

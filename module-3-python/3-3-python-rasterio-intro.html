@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructions for Assignment 3-3: Python Programming with Rasterio</title>
+    <link rel="stylesheet" href="https://coursemaker.arizona.edu/sites/default/files/shared/CourseMaker/Assets/Stylesheets/main-styles.css">
+</head>
+<body>
+<div class="uacm-container">
+<h1 class="uacm-text-center">Instructions for Assignment 3-3: Python Programming with Rasterio</h1>
+
+<h2>Overview</h2>
+<p><code>rasterio</code> is the standard Python library for reading, writing, and analyzing geospatial raster data — the same kind of grid-of-pixels format used by satellite imagery, elevation models, and climate data. In this assignment you will stream a real Landsat 8 multispectral satellite scene directly from a public AWS S3 bucket, explore raster metadata, calculate vegetation and water spectral indices (NDVI and mNDWI), and write a custom visualization. You will also answer conceptual questions about raster data and cloud storage.</p>
+<p><strong>You will:</strong></p>
+<ul>
+<li>Install rasterio and pyproj in your <code>geo37</code> environment</li>
+<li>Work through a rasterio tutorial with real Landsat 8 imagery</li>
+<li>Calculate NDVI and write your own mNDWI function</li>
+<li>Answer 10 short-answer questions about raster concepts</li>
+<li>Produce two screenshots and a complete Python script</li>
+</ul>
+<hr>
+<h2>Tasks</h2>
+<h3>1] Accept the Assignment</h3>
+<p>Click the GitHub Classroom assignment link provided in D2L to get your personal copy of the repository.</p>
+<h3>2] Install Required Libraries</h3>
+<p>In Anaconda Navigator, select the <code>geo37</code> environment and install:</p>
+<ul>
+<li><code>rasterio</code> (version 1.3 or later)</li>
+<li><code>pyproj</code> (version 3.x)</li>
+</ul>
+<p>Or from the conda terminal:</p>
+<pre style="white-space: pre-wrap; word-break: break-word;">conda activate geo37
+conda install -c conda-forge rasterio pyproj</pre>
+<h3>3] Work Through the Rasterio Tutorial</h3>
+<p>Follow the tutorial at: <strong><a href="https://geohackweek.github.io/raster/04-workingwithrasters/">geohackweek.github.io/raster/04-workingwithrasters/</a></strong></p>
+<blockquote style="border-left: 4px solid #ccc; margin: 1em 0; padding: 0.5em 1em; background: #f9f9f9;">
+<p><strong>Backup:</strong> If that URL is unavailable, use <a href="https://www.earthdatascience.org/courses/use-data-open-source-python/intro-raster-data-python/">earthdatascience.org/courses/use-data-open-source-python/intro-raster-data-python/</a> which covers the same concepts.</p>
+</blockquote>
+<p>As you work through the tutorial, save all your code in a file named <code>landsat.py</code>. This file is a deliverable.</p>
+<h3>4] Answer the Questions</h3>
+<p>Edit the <code>README.md</code> in your repository and write your answers below each question. Aim for 2–4 sentences per answer.</p>
+<p><strong>Q1 — rasterio profile type:</strong> After opening a Landsat raster with <code>rasterio.open()</code> and printing <code>src.profile</code>, what Python <code>type</code> is <code>src.profile</code>?</p>
+<p><strong>Q2 — profile key-value pairs:</strong> List the key-value pairs in <code>src.profile</code> and explain what each one means. What does <code>crs</code> tell you? What does <code>transform</code> describe? What do <code>width</code> and <code>height</code> represent?</p>
+<p><strong>Q3 — masking NoData values:</strong> Explain what <code>thumbnail[thumbnail == 0] = np.nan</code> does and why it is necessary.</p>
+<p><strong>Q4 — Cloud Optimized GeoTIFF (COG):</strong> What is a COG and why would you use one instead of a regular GeoTIFF when working with large files in cloud storage like AWS S3?</p>
+<p><strong>Q5 — Decimation:</strong> What is decimation in the context of raster data? How does rasterio use it to efficiently read overview (reduced-resolution) versions of large rasters?</p>
+<p><strong>Q6 — Calculate mNDWI (Independent Task):</strong> The tutorial walks through NDVI = (NIR - Red) / (NIR + Red) using Landsat 8 Bands 5 and 4.</p>
+<p>Write a function <code>calc_ndwi()</code> that calculates the Modified Normalized Difference Water Index: <code>mNDWI = (Green - SWIR) / (Green + SWIR)</code></p>
+<p>For Landsat 8: Green = Band 3, SWIR = Band 6.</p>
+<p>Add this function to <code>landsat.py</code>, call it, and plot the result.</p>
+<p>Paste your function in the README answer for Q6.</p>
+<p>**Screenshot <code>screencap_mndwi.png</code>:** Take a screenshot of the mNDWI plot.</p>
+<p><strong>Q7 — pyproj:</strong> What is <code>pyproj</code> used for? Have you used another library in this course that can do coordinate transformations? Name it and compare.</p>
+<p><strong>Q8 — Image coordinates vs. real-world coordinates:</strong> How can you use rasterio to translate between pixel coordinates (row, column) and geographic coordinates (latitude/longitude)? Name the rasterio method and explain how it works.</p>
+<p><strong>Q9 — Custom NDVI difference visualization (Independent Task):</strong> Modify the NDVI difference plot from the tutorial to produce a single standalone plot (not a subplot) using a colormap NOT used anywhere in the tutorial. Add a colorbar legend. Include the code in <code>landsat.py</code> and take a screenshot.</p>
+<p>**Screenshot <code>screencap_ndvi_difference.png</code>:** Take a screenshot of your custom NDVI difference plot.</p>
+<p>What colormap did you choose and why?</p>
+<p><strong>Q10 — Reprojection:</strong> Reproject the Landsat scene to <strong>California State Plane Zone 3 (EPSG:2227)</strong>. Include the reprojection code in <code>landsat.py</code>.</p>
+<h3>5] Submit via Pull Request</h3>
+<ol>
+<li>Create a branch named <code>rasterio</code></li>
+<li>Add <code>README.md</code> (with all answers), <code>landsat.py</code>, <code>screencap_mndwi.png</code>, and <code>screencap_ndvi_difference.png</code></li>
+<li>Commit with message: <code>Add rasterio assignment — script, screenshots, and answers</code></li>
+<li>Open a Pull Request from <code>rasterio</code> → <code>main</code></li>
+</ol>
+<hr>
+<h2>Final Checklist</h2>
+<ul style="list-style: none; padding-left: 0;">
+<li><input type="checkbox" > <code>README.md</code> with answers to all 10 questions <strong>(10 points)</strong></li>
+<li><input type="checkbox" > <code>screencap_mndwi.png</code> — mNDWI result plotted as an image <strong>(10 points)</strong></li>
+<li><input type="checkbox" > <code>screencap_ndvi_difference.png</code> — custom colormap NDVI difference with colorbar <strong>(10 points)</strong></li>
+<li><input type="checkbox" > <code>landsat.py</code> — complete script including <code>calc_ndwi()</code>, custom visualization, and reprojection <strong>(10 points)</strong></li>
+</ul>
+<p><strong>Total: 40 Points</strong></p>
+<hr>
+<h2>Repository Contents</h2>
+<p><strong>Provided in the template when you accept the assignment:</strong></p>
+<pre style="white-space: pre-wrap; word-break: break-word;">    └── README.md  ← answer the questions in this file</pre>
+<p>**Files you create/modify on your <code>rasterio</code> branch:**</p>
+<pre style="white-space: pre-wrap; word-break: break-word;">    ├── README.md                      ← updated with answers to Q1–Q10
+    ├── landsat.py                     ← complete script with calc_ndwi(), custom viz, and reprojection
+    ├── screencap_mndwi.png            ← mNDWI result plotted
+    └── screencap_ndvi_difference.png  ← custom colormap NDVI difference with colorbar</pre>
+<hr>
+<h2>Submission</h2>
+<p>Submit the URL of your Pull Request in the D2L submission folder.</p>
+</div>
+<script src="https://coursemaker.arizona.edu/sites/default/files/shared/CourseMaker/Assets/Scripts/custom-script.js"></script>
+</body>
+</html>

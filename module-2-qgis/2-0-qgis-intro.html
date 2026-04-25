@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructions for Assignment 2-0: QGIS Introduction</title>
+    <link rel="stylesheet" href="https://coursemaker.arizona.edu/sites/default/files/shared/CourseMaker/Assets/Stylesheets/main-styles.css">
+</head>
+<body>
+<div class="uacm-container">
+<h1 class="uacm-text-center">Instructions for Assignment 2-0: QGIS Introduction</h1>
+
+<h2>Overview</h2>
+<p>QGIS is the leading open source desktop GIS application, used by government agencies, NGOs, researchers, and GIS professionals worldwide. In this assignment you will work through the official GeoPandas introduction tutorial on QGIS to learn its fundamental operations: loading data, inspecting attributes, computing geometric properties, and creating spatial visualizations. You will take screenshots at four key milestones to document your progress.</p>
+<p><strong>You will:</strong></p>
+<ul>
+<li>Install QGIS and set up a workspace in Spyder</li>
+<li>Load vector data into a GeoDataFrame</li>
+<li>Compute distances and centroids</li>
+<li>Create buffer geometries</li>
+<li>Submit four screenshots via Pull Request</li>
+</ul>
+<hr>
+<h2>Tasks</h2>
+<h3>1] Accept the Assignment</h3>
+<p>Click the GitHub Classroom assignment link provided in D2L to get your personal copy of the repository.</p>
+<h3>2] Install QGIS</h3>
+<p>If not already installed from Assignment 0-1:</p>
+<ol>
+<li>Go to <a href="https://qgis.org/en/site/forusers/download.html">qgis.org/en/site/forusers/download.html</a></li>
+<li>Download the <strong>Long Term Release (LTR)</strong> — currently QGIS <strong>3.28</strong> or later</li>
+<li>Run the installer (accept all defaults)</li>
+<li>Launch QGIS to confirm it opens</li>
+</ol>
+<blockquote style="border-left: 4px solid #ccc; margin: 1em 0; padding: 0.5em 1em; background: #f9f9f9;">
+<p><strong>Note:</strong> Do not install QGIS 2.x — the tutorials in this course are written for QGIS 3.x. The interfaces differ significantly.</p>
+</blockquote>
+<h3>3] Work Through the QGIS Introduction Tutorial</h3>
+<p>Open QGIS and follow the tutorial at:</p>
+<p><strong><a href="https://www.qgistutorials.com/en/docs/3/making_a_map.html">qgistutorials.com/en/docs/3/making_a_map.html</a></strong></p>
+<p>This tutorial walks you through loading data, exploring the Layers panel, styling features, and creating a print layout. Work through each step carefully.</p>
+<blockquote style="border-left: 4px solid #ccc; margin: 1em 0; padding: 0.5em 1em; background: #f9f9f9;">
+<p><strong>Important for QGIS 3.28:</strong> Some toolbar and menu locations may differ slightly from tutorial screenshots. If you cannot find a tool, check the <strong>Processing Toolbox</strong> (Processing menu → Toolbox).</p>
+</blockquote>
+<h3>4] Take the Required Screenshots</h3>
+<p>You must capture <strong>four screenshots</strong> at specific points. For each screenshot, your full QGIS window must be visible including the Layers Panel, Map Canvas, and menu bar.</p>
+<p>**Screenshot 1 — <code>screencap-map.png</code>** After adding your first layer and seeing it displayed on the map canvas. The Layers panel should show the layer name.</p>
+<p>**Screenshot 2 — <code>screencap-attribute-table.png</code>** After opening the Attribute Table for one of your layers (right-click the layer → Open Attribute Table). The table should be visible with data rows.</p>
+<p>**Screenshot 3 — <code>screencap-styled.png</code>** After applying a custom style to a layer (changing colors, symbols, or using a categorized/graduated renderer). The map should reflect your styling.</p>
+<p>**Screenshot 4 — <code>screencap-layout.png</code>** After creating a Print Layout with at least: a map frame, a title text box, and a north arrow or scale bar. The Layout Designer window should be visible.</p>
+<h3>5] Upload Screenshots to Your Repository</h3>
+<ol>
+<li>Create a branch named <code>assignment</code></li>
+<li>Upload all four screenshot files to the repository root</li>
+<li>Commit with message: <code>Add QGIS intro screenshots</code></li>
+<li>Open a Pull Request from <code>assignment</code> → <code>main</code></li>
+</ol>
+<hr>
+<h2>Final Checklist</h2>
+<ul style="list-style: none; padding-left: 0;">
+<li><input type="checkbox" > <code>screencap-map.png</code> — layer loaded and visible on map canvas <strong>(10 points)</strong></li>
+<li><input type="checkbox" > <code>screencap-attribute-table.png</code> — attribute table open with data <strong>(10 points)</strong></li>
+<li><input type="checkbox" > <code>screencap-styled.png</code> — custom styling applied to a layer <strong>(10 points)</strong></li>
+<li><input type="checkbox" > <code>screencap-layout.png</code> — print layout with title, map, and scale/north arrow <strong>(10 points)</strong></li>
+</ul>
+<p><strong>Total: 40 Points</strong></p>
+<hr>
+<h2>Repository Contents</h2>
+<p><strong>Provided in the template when you accept the assignment:</strong></p>
+<pre style="white-space: pre-wrap; word-break: break-word;">    ├── README.md                                   ← assignment reference
+    └── .github/workflows/check_required_files.yml  ← auto-checks your submitted files</pre>
+<p>**Files you create/modify on your <code>assignment</code> branch:**</p>
+<pre style="white-space: pre-wrap; word-break: break-word;">    ├── screencap-map.png              ← layer loaded on map canvas
+    ├── screencap-attribute-table.png  ← attribute table open with data
+    ├── screencap-styled.png           ← custom styling applied
+    └── screencap-layout.png           ← print layout with title, map, and scale bar</pre>
+<hr>
+<h2>Submission</h2>
+<p>Submit the URL of your Pull Request in the D2L submission folder.</p>
+</div>
+<script src="https://coursemaker.arizona.edu/sites/default/files/shared/CourseMaker/Assets/Scripts/custom-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructions for Assignment 2-1: QGIS Hurricane Analysis</title>
+    <link rel="stylesheet" href="https://coursemaker.arizona.edu/sites/default/files/shared/CourseMaker/Assets/Stylesheets/main-styles.css">
+</head>
+<body>
+<div class="uacm-container">
+<h1 class="uacm-text-center">Instructions for Assignment 2-1: QGIS Hurricane Analysis</h1>
+
+<h2>Overview</h2>
+<p>Hurricane mapping combines real-world emergency management data with GIS analysis skills. In this assignment you will download official NOAA hurricane track data, join it with census and demographic information, and produce a series of maps that communicate the storm's path, affected areas, and population exposure. This is the kind of analysis that GIS professionals produce for emergency response agencies and news organizations.</p>
+<p><strong>You will:</strong></p>
+<ul>
+<li>Download and prepare NOAA hurricane track and intensity data</li>
+<li>Style point, line, and polygon layers to communicate storm information</li>
+<li>Perform an attribute join between storm data and demographic data</li>
+<li>Create a final map with proper cartographic elements</li>
+<li>Submit a written reflection alongside your maps</li>
+</ul>
+<hr>
+<h2>Tasks</h2>
+<h3>1] Accept the Assignment</h3>
+<p>Click the GitHub Classroom assignment link provided in D2L to get your personal copy of the repository.</p>
+<h3>2] Download the Required Data</h3>
+<p>Download the following datasets. Save them to a folder on your computer (not inside the repository yet).</p>
+<p><strong>Hurricane Track Data (NOAA):</strong> Go to <a href="https://www.nhc.noaa.gov/gis/">nhc.noaa.gov/gis/</a> and download the Best Track data for <strong>Hurricane Ida (2021)</strong>. Look for the shapefile download link under the "Best Track Data (HURDAT2)" or "GIS Data" section. The file names will include <code>al092021</code> (Ida's storm ID).</p>
+<p>You need:</p>
+<ul>
+<li>Track line shapefile (storm path)</li>
+<li>Track points shapefile (intensity at each observation)</li>
+<li>Wind radii or cone of uncertainty shapefile</li>
+</ul>
+<p><strong>US States / Counties (Census):</strong> Download state or county boundaries from <a href="https://www.census.gov/geographies/mapping-files.html">census.gov/geographies/mapping-files</a> (TIGER/Line Shapefiles → States or Counties).</p>
+<blockquote style="border-left: 4px solid #ccc; margin: 1em 0; padding: 0.5em 1em; background: #f9f9f9;">
+<p><strong>If data links have changed:</strong> Search <a href="https://nhc.noaa.gov">nhc.noaa.gov</a> for "Ida 2021 GIS data." All NOAA hurricane data is publicly available — the specific URL may have moved.</p>
+</blockquote>
+<h3>3] Load and Explore Data in QGIS</h3>
+<ol>
+<li>Open QGIS and create a new project</li>
+<li>Use <strong>Layer → Add Layer → Add Vector Layer</strong> to load all your shapefiles</li>
+<li>Open the Attribute Table for the track points layer and identify the columns that store:</li>
+</ol>
+<p>- Wind speed (maximum sustained winds) - Storm category or status - Date/time of observation</p>
+<h3>4] Style Your Layers</h3>
+<p>Apply meaningful symbology:</p>
+<p><strong>Track Line:</strong> Use a solid dark line to show the storm path. Add arrows or graduated thickness to show direction if you know how.</p>
+<p><strong>Track Points:</strong> Use <strong>Categorized</strong> or <strong>Graduated</strong> styling based on wind speed or storm category. Use a color ramp from yellow (tropical storm) to dark red (major hurricane) to communicate intensity.</p>
+<p><strong>Affected States/Counties:</strong> Style with a light neutral fill so the storm layers stand out on top.</p>
+<h3>5] Perform an Attribute Join</h3>
+<p>Join demographic or geographic data to the affected counties:</p>
+<ol>
+<li>Add a CSV or tabular data source with county-level population data</li>
+<li>Use <strong>Layer Properties → Joins</strong> to join on a shared field (e.g., FIPS code or county name)</li>
+<li>Verify the join worked by opening the Attribute Table</li>
+</ol>
+<h3>6] Create Your Final Map</h3>
+<p>Open the <strong>Print Layout</strong> (Project → New Print Layout):</p>
+<ol>
+<li>Add a <strong>map frame</strong> showing the storm track over the southeastern US</li>
+<li>Add a <strong>title:</strong> "Hurricane Ida (2021) Track and Intensity"</li>
+<li>Add a <strong>legend</strong> explaining your symbology</li>
+<li>Add a <strong>scale bar</strong> and <strong>north arrow</strong></li>
+<li>Add a <strong>data source note</strong> crediting NOAA</li>
+</ol>
+<p>Export the layout as <code>map-hurricane-ida.png</code>.</p>
+<h3>7] Write a Short Reflection</h3>
+<p>In the repository's <code>README.md</code>, add a section titled "Reflection" and write 4–6 sentences addressing:</p>
+<ul>
+<li>What does the map communicate about Hurricane Ida's path and intensity?</li>
+<li>What challenges did you encounter with the data or QGIS?</li>
+<li>How might this type of map be used in an emergency management context?</li>
+</ul>
+<h3>8] Submit via Pull Request</h3>
+<ol>
+<li>Create a branch named <code>assignment</code></li>
+<li>Add all screenshots and your updated <code>README.md</code></li>
+<li>Commit and open a Pull Request from <code>assignment</code> → <code>main</code></li>
+</ol>
+<hr>
+<h2>Final Checklist</h2>
+<ul style="list-style: none; padding-left: 0;">
+<li><input type="checkbox" > Track and intensity data loaded and styled with graduated/categorized symbology <strong>(8 points)</strong></li>
+<li><input type="checkbox" > Attribute join completed between storm data and demographic/geographic data <strong>(6 points)</strong></li>
+<li><input type="checkbox" > <code>map-hurricane-ida.png</code> exported with title, legend, scale bar, and north arrow <strong>(8 points)</strong></li>
+<li><input type="checkbox" > <code>screencap-qgis-workspace.png</code> showing QGIS with layers panel and map visible <strong>(4 points)</strong></li>
+<li><input type="checkbox" > Reflection written in <code>README.md</code> (4–6 sentences) <strong>(8 points)</strong></li>
+<li><input type="checkbox" > Pull Request open from <code>assignment</code> → <code>main</code> <strong>(6 points)</strong></li>
+</ul>
+<p><strong>Total: 40 Points</strong></p>
+<hr>
+<h2>Repository Contents</h2>
+<p><strong>Provided in the template when you accept the assignment:</strong></p>
+<pre style="white-space: pre-wrap; word-break: break-word;">    ├── README.md                                ← add your reflection here
+    ├── hurricane_gis_products.png               ← reference — example hurricane GIS products
+    ├── hurricane_laura_advisory_archive.png     ← reference — advisory archive example
+    ├── hurricane_laura_forecast_advisories.png  ← reference — forecast cone example
+    └── hurricane_sergio_map.png                 ← reference — sample map layout</pre>
+<p>**Files you create/modify on your <code>assignment</code> branch:**</p>
+<pre style="white-space: pre-wrap; word-break: break-word;">    ├── README.md                     ← updated with your 4–6 sentence reflection
+    ├── map-hurricane-ida.png         ← final map with title, legend, scale bar
+    └── screencap-qgis-workspace.png  ← QGIS window with styled layers visible</pre>
+<hr>
+<h2>Submission</h2>
+<p>Submit the URL of your Pull Request in the D2L submission folder.</p>
+</div>
+<script src="https://coursemaker.arizona.edu/sites/default/files/shared/CourseMaker/Assets/Scripts/custom-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructions for Assignment 3-1: Spatial Python with GeoPandas — Introduction</title>
+    <link rel="stylesheet" href="https://coursemaker.arizona.edu/sites/default/files/shared/CourseMaker/Assets/Stylesheets/main-styles.css">
+</head>
+<body>
+<div class="uacm-container">
+<h1 class="uacm-text-center">Instructions for Assignment 3-1: Spatial Python with GeoPandas — Introduction</h1>
+
+<h2>Overview</h2>
+<p>GeoPandas extends pandas DataFrames with a geometry column, turning each row of a table into a mappable spatial feature — a point, line, or polygon. Because GeoPandas inherits everything from pandas, every filtering, grouping, and merging operation you learned in the pandas assignment works exactly the same way; you just gain a bonus column containing geometries. This assignment walks you through the official GeoPandas introduction tutorial using New York City borough data.</p>
+<p><strong>You will:</strong></p>
+<ul>
+<li>Install GeoPandas in your <code>geo37</code> conda environment</li>
+<li>Load a shapefile into a GeoDataFrame in Spyder</li>
+<li>Compute distances between geometries</li>
+<li>Extract centroids and create buffer geometries</li>
+<li>Capture screenshots at four milestones</li>
+</ul>
+<hr>
+<h2>Tasks</h2>
+<h3>1] Accept the Assignment</h3>
+<p>Click the GitHub Classroom assignment link provided in D2L to get your personal copy of the repository.</p>
+<h3>2] Install GeoPandas</h3>
+<ol>
+<li>Open <strong>Anaconda Navigator</strong></li>
+<li>Go to <strong>Environments</strong> tab → select <code>geo37</code></li>
+<li>Change the dropdown from <code>Installed</code> to <code>All</code></li>
+<li>Search for <code>geopandas</code></li>
+<li>Check the box next to it and click <strong>Apply</strong></li>
+<li>Anaconda will resolve all dependencies (shapely, pyproj, fiona) automatically — this may take a few minutes</li>
+</ol>
+<p>Verify the installation: in Spyder's console, type:</p>
+<pre style="white-space: pre-wrap; word-break: break-word;">import geopandas
+print(geopandas.__version__)</pre>
+<h3>3] Work Through the GeoPandas Introduction Tutorial</h3>
+<p>Navigate to: <a href="https://geopandas.org/en/stable/getting_started/introduction.html">geopandas.org/en/stable/getting_started/introduction.html</a></p>
+<p>Work through each section in order in Spyder. The tutorial uses NYC borough data that is bundled with GeoPandas — no download required. Access it with:</p>
+<pre style="white-space: pre-wrap; word-break: break-word;">import geopandas
+path = geopandas.datasets.get_path('nybb')
+gdf = geopandas.read_file(path)</pre>
+<p>After each section, use the Variable Explorer to inspect your GeoDataFrame and add <code>plt.show()</code> after each <code>.plot()</code> call to display the plot.</p>
+<h3>4] Capture the Four Required Screenshots</h3>
+<p>**Screenshot 1 — <code>screencap-workspace-gdf.png</code>** Take this immediately after reading the NYC boroughs shapefile into a GeoDataFrame named <code>gdf</code>. Your Spyder workspace should show <code>gdf</code> in the Variable Explorer with its rows and geometry column visible.</p>
+<p>**Screenshot 2 — <code>screencap-gdf-dist.png</code>** Take this after computing the distance from each borough geometry to the first borough (<code>gdf.geometry.iloc[0]</code>). Your workspace should display a Series showing the distance values. Note: this file must include the <code>.png</code> extension.</p>
+<p>**Screenshot 3 — <code>screencap-gdf-centroids.png</code>** Take this after extracting centroids using <code>gdf.centroid</code> and plotting them. The plot should show points — not polygons.</p>
+<p>**Screenshot 4 — <code>screencap-gdf-buffered-centroid.png</code>** Take this after creating buffered centroid geometries using <code>.buffer()</code> and plotting them. The plot should show circular buffered areas around each centroid.</p>
+<h3>5] Submit via Pull Request</h3>
+<ol>
+<li>Create a branch named <code>geopandas</code></li>
+<li>Add all four screenshots to the repository</li>
+<li>Commit with message: <code>Add GeoPandas intro screenshots</code></li>
+<li>Open a Pull Request from <code>geopandas</code> → <code>main</code></li>
+</ol>
+<hr>
+<h2>Final Checklist</h2>
+<ul style="list-style: none; padding-left: 0;">
+<li><input type="checkbox" > <code>screencap-workspace-gdf.png</code> — GeoDataFrame visible in Variable Explorer <strong>(10 points)</strong></li>
+<li><input type="checkbox" > <code>screencap-gdf-dist.png</code> — distance values displayed (file has <code>.png</code> extension) <strong>(10 points)</strong></li>
+<li><input type="checkbox" > <code>screencap-gdf-centroids.png</code> — centroid points plotted <strong>(10 points)</strong></li>
+<li><input type="checkbox" > <code>screencap-gdf-buffered-centroid.png</code> — buffered centroid circles plotted <strong>(10 points)</strong></li>
+</ul>
+<p><strong>Total: 40 Points</strong></p>
+<hr>
+<h2>Repository Contents</h2>
+<p><strong>Provided in the template when you accept the assignment:</strong></p>
+<pre style="white-space: pre-wrap; word-break: break-word;">    ├── README.md              ← assignment reference
+    ├── spyder_desktop.py      ← starter script — reference for Spyder setup
+    ├── required_files.txt     ← list of expected deliverables
+    ├── launch_spyder.png      ← reference — how to launch Spyder
+    ├── local_scaling.png      ← reference — scaling settings
+    ├── shared_directory.png   ← reference — shared directory setup
+    └── software-setup-win.md  ← Windows-specific setup notes</pre>
+<p>**Files you create/modify on your <code>geopandas</code> branch:**</p>
+<pre style="white-space: pre-wrap; word-break: break-word;">    ├── screencap-workspace-gdf.png          ← GeoDataFrame in Variable Explorer
+    ├── screencap-gdf-dist.png               ← distance values displayed (include .png extension)
+    ├── screencap-gdf-centroids.png          ← centroid points plotted
+    └── screencap-gdf-buffered-centroid.png  ← buffered centroid circles plotted</pre>
+<hr>
+<h2>Submission</h2>
+<p>Submit the URL of your Pull Request in the D2L submission folder.</p>
+</div>
+<script src="https://coursemaker.arizona.edu/sites/default/files/shared/CourseMaker/Assets/Scripts/custom-script.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructions for Assignment 2-3: QGIS Advanced</title>
+    <link rel="stylesheet" href="https://coursemaker.arizona.edu/sites/default/files/shared/CourseMaker/Assets/Stylesheets/main-styles.css">
+</head>
+<body>
+<div class="uacm-container">
+<h1 class="uacm-text-center">Instructions for Assignment 2-3: QGIS Advanced</h1>
+
+<h2>Overview</h2>
+<p>Advanced QGIS skills include automating workflows with the Graphical Modeler, writing Python expressions in the PyQGIS console, and performing complex multi-step spatial analyses. In this assignment you will work through a piracy hotspot analysis — identifying geographic clusters of pirate attacks using kernel density estimation and spatial statistics. You will also explore QGIS automation tools to understand how GIS workflows can be scripted and repeated.</p>
+<p><strong>You will:</strong></p>
+<ul>
+<li>Download and load real maritime piracy incident data</li>
+<li>Perform kernel density estimation to identify attack hotspots</li>
+<li>Style results with professional cartographic techniques</li>
+<li>Explore the QGIS Graphical Modeler</li>
+<li>Submit maps and a reflection</li>
+</ul>
+<hr>
+<h2>Tasks</h2>
+<h3>1] Accept the Assignment</h3>
+<p>Click the GitHub Classroom assignment link provided in D2L to get your personal copy of the repository.</p>
+<h3>2] Complete the Hotspot Analysis Tutorial</h3>
+<p>Follow the tutorial at: <strong><a href="https://www.qgistutorials.com/en/docs/3/hotspot_analysis.html">qgistutorials.com/en/docs/3/hotspot_analysis.html</a></strong></p>
+<p>This tutorial uses point data representing maritime piracy incidents to produce a heatmap showing where attacks are most concentrated. Work through each step carefully.</p>
+<p>Key steps in the tutorial:</p>
+<ol>
+<li>Download the piracy incident point data</li>
+<li>Load it in QGIS and explore the attribute table</li>
+<li>Run <strong>Heatmap (Kernel Density Estimation)</strong> from the Processing Toolbox</li>
+<li>Style the output raster using a meaningful color ramp (e.g., from transparent/blue for low density to red/yellow for high density)</li>
+<li>Overlay the heatmap on a basemap or country boundary layer for context</li>
+</ol>
+<blockquote style="border-left: 4px solid #ccc; margin: 1em 0; padding: 0.5em 1em; background: #f9f9f9;">
+<p><strong>QGIS 3.x note:</strong> The Heatmap tool is in <strong>Processing Toolbox → Interpolation → Heatmap (Kernel Density Estimation)</strong>. Adjust the radius parameter to experiment with the level of detail vs. smoothing in your output.</p>
+</blockquote>
+<p>**Screenshot <code>screencap-piracy-hotspots.png</code>:** After the heatmap is styled and overlaid on geographic context, take a full screenshot of the QGIS window showing the map canvas and layers panel.</p>
+<h3>3] Explore the Graphical Modeler</h3>
+<p>The QGIS Graphical Modeler lets you chain processing tools into a reusable workflow — like a flowchart for GIS analysis.</p>
+<ol>
+<li>Open the Graphical Modeler: <strong>Processing → Graphical Modeler</strong></li>
+<li>Create a simple model that takes a vector layer as input and runs any processing algorithm (e.g., Buffer or Centroid)</li>
+<li>Add at least two processing steps connected together</li>
+<li>Run the model on a test layer</li>
+</ol>
+<p>**Screenshot <code>screencap-model.png</code>:** Take a screenshot of the Graphical Modeler showing your model diagram with at least two connected steps.</p>
+<h3>4] Write a Short Reflection</h3>
+<p>Edit the <code>README.md</code> in your repository and add a "Reflection" section with 4–6 sentences addressing:</p>
+<ul>
+<li>Where are piracy attacks most concentrated geographically? What might explain this pattern?</li>
+<li>How does kernel density estimation differ from simply plotting raw points?</li>
+<li>How could the Graphical Modeler save time on a real GIS project with many repeated steps?</li>
+</ul>
+<h3>5] Submit via Pull Request</h3>
+<ol>
+<li>Create a branch named <code>assignment</code></li>
+<li>Add both screenshots and your updated <code>README.md</code></li>
+<li>Commit and open a Pull Request from <code>assignment</code> → <code>main</code></li>
+</ol>
+<hr>
+<h2>Final Checklist</h2>
+<ul style="list-style: none; padding-left: 0;">
+<li><input type="checkbox" > <code>screencap-piracy-hotspots.png</code> — heatmap styled over geographic context <strong>(15 points)</strong></li>
+<li><input type="checkbox" > <code>screencap-model.png</code> — Graphical Modeler showing a two-step connected model <strong>(10 points)</strong></li>
+<li><input type="checkbox" > Reflection in <code>README.md</code> (4–6 sentences, all three questions addressed) <strong>(10 points)</strong></li>
+<li><input type="checkbox" > Pull Request open from <code>assignment</code> → <code>main</code> <strong>(5 points)</strong></li>
+</ul>
+<p><strong>Total: 40 Points</strong></p>
+<hr>
+<h2>Repository Contents</h2>
+<p><strong>Provided in the template when you accept the assignment:</strong></p>
+<pre style="white-space: pre-wrap; word-break: break-word;">    ├── README.md  ← add your reflection here
+    └── LICENSE    ← MIT license</pre>
+<p>**Files you create/modify on your <code>assignment</code> branch:**</p>
+<pre style="white-space: pre-wrap; word-break: break-word;">    ├── README.md                      ← updated with your 4–6 sentence reflection
+    ├── screencap-piracy-hotspots.png  ← heatmap over geographic context
+    └── screencap-model.png            ← Graphical Modeler with two connected steps</pre>
+<hr>
+<h2>Submission</h2>
+<p>Submit the URL of your Pull Request in the D2L submission folder.</p>
+</div>
+<script src="https://coursemaker.arizona.edu/sites/default/files/shared/CourseMaker/Assets/Scripts/custom-script.js"></script>
+</body>
+</html>

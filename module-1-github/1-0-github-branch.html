@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructions for Assignment 1-0: GitHub Branching Workflow</title>
+    <link rel="stylesheet" href="https://coursemaker.arizona.edu/sites/default/files/shared/CourseMaker/Assets/Stylesheets/main-styles.css">
+</head>
+<body>
+<div class="uacm-container">
+<h1 class="uacm-text-center">Instructions for Assignment 1-0: GitHub Branching Workflow</h1>
+
+<h2>Overview</h2>
+<p>Branching is the feature that makes GitHub useful for real collaborative projects. Instead of editing files directly on the main branch (where mistakes can break everyone's work), you create a separate branch, make your changes safely, and then propose merging them back through a Pull Request. This is how every open source GIS project — QGIS, PostGIS, Leaflet — manages contributions from hundreds of developers. This assignment gives you hands-on practice with that workflow.</p>
+<p><strong>You will:</strong></p>
+<ul>
+<li>Read the official GitHub branching documentation</li>
+<li>Create a branch in your assignment repository</li>
+<li>Edit a file and commit your changes</li>
+<li>Open a Pull Request for review</li>
+</ul>
+<hr>
+<h2>Tasks</h2>
+<h3>1] Accept the Assignment</h3>
+<p>Click the GitHub Classroom assignment link provided in D2L to get your personal copy of the repository.</p>
+<h3>2] Read the Documentation</h3>
+<p>Read the following two short pages before starting. They explain the concepts you are about to practice:</p>
+<ul>
+<li><strong>About branches:</strong> <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches">docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches</a></li>
+<li><strong>Creating and deleting branches:</strong> <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-and-deleting-branches-within-your-repository">docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-and-deleting-branches-within-your-repository</a></li>
+</ul>
+<h3>3] Create a Branch Named <code>assignment</code></h3>
+<p>In your repository on GitHub.com:</p>
+<ol>
+<li>Click the branch dropdown (shows <strong>main</strong> or <strong>master</strong>)</li>
+<li>Type <code>assignment</code> in the text box</li>
+<li>Click <strong>Create branch: assignment</strong></li>
+</ol>
+<p>All your edits for this assignment go on the <code>assignment</code> branch.</p>
+<h3>4] Edit the README on the <code>assignment</code> Branch</h3>
+<p>With the <code>assignment</code> branch selected:</p>
+<ol>
+<li>Click <code>README.md</code></li>
+<li>Click the pencil icon to edit</li>
+<li>Answer the following questions by adding your responses below each one in the file:</li>
+</ol>
+<p><strong>Q1:</strong> What problem does branching solve? Describe a scenario where editing directly on the main branch could cause problems for a team.</p>
+<p><strong>Q2:</strong> What is the difference between a <code>commit</code> and a <code>push</code>?</p>
+<p><strong>Q3:</strong> You are working on a bug fix. Describe the full workflow from creating a branch to getting your fix into the main branch.</p>
+<p><strong>Q4:</strong> What is a "merge conflict" and when does it happen?</p>
+<ol>
+<li>Scroll down, write a commit message like <code>Answer branching questions</code>, and commit to the <code>assignment</code> branch</li>
+</ol>
+<h3>5] Open a Pull Request</h3>
+<ol>
+<li>Click the <strong>Pull requests</strong> tab</li>
+<li>Click <strong>New pull request</strong></li>
+<li>Set <strong>base:</strong> <code>main</code> and <strong>compare:</strong> <code>assignment</code></li>
+<li>Click <strong>Create pull request</strong></li>
+<li>Write a 1–2 sentence description</li>
+<li>Click <strong>Create pull request</strong></li>
+</ol>
+<p>Do <strong>not</strong> merge — leave it open for the instructor.</p>
+<hr>
+<h2>Final Checklist</h2>
+<ul style="list-style: none; padding-left: 0;">
+<li><input type="checkbox" > Branch named <code>assignment</code> created in the repository <strong>(5 points)</strong></li>
+<li><input type="checkbox" > <code>README.md</code> updated with answers to all 4 questions on the <code>assignment</code> branch <strong>(12 points)</strong></li>
+<li><input type="checkbox" > Pull Request open from <code>assignment</code> → <code>main</code> with a description <strong>(3 points)</strong></li>
+</ul>
+<p><strong>Total: 20 Points</strong></p>
+<hr>
+<hr>
+<h2>Repository Contents</h2>
+<p><strong>Provided in the template when you accept the assignment:</strong></p>
+<pre style="white-space: pre-wrap; word-break: break-word;">    ├── README.md                    ← answer the questions in this file
+    ├── LICENSE                      ← MIT license
+    └── .github/workflows/check.yml  ← auto-checks your submission</pre>
+<p>**Files you create/modify on your <code>assignment</code> branch:**</p>
+<pre style="white-space: pre-wrap; word-break: break-word;">    └── README.md  ← edited with answers to Q1–Q4</pre>
+<hr>
+<h2>Submission</h2>
+<p>Submit the URL of your Pull Request in the D2L submission folder.</p>
+</div>
+<script src="https://coursemaker.arizona.edu/sites/default/files/shared/CourseMaker/Assets/Scripts/custom-script.js"></script>
+</body>
+</html>

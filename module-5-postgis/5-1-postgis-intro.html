@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructions for Assignment 5-1: Introduction to PostGIS</title>
+    <link rel="stylesheet" href="https://coursemaker.arizona.edu/sites/default/files/shared/CourseMaker/Assets/Stylesheets/main-styles.css">
+</head>
+<body>
+<div class="uacm-container">
+<h1 class="uacm-text-center">Instructions for Assignment 5-1: Introduction to PostGIS</h1>
+
+<h2>Overview</h2>
+<p>PostGIS turns PostgreSQL into a full spatial database capable of answering geographic questions in SQL — "how many subway stations are within walking distance of each neighborhood?" — against millions of records in seconds. This is the foundation of enterprise GIS: instead of loading data into a desktop application, you query it from a database. In this assignment you will import New York City open data into PostGIS and work through 19 SQL exercises spanning simple queries, geometry functions, spatial relationships, and spatial joins.</p>
+<p><strong>You will:</strong></p>
+<ul>
+<li>Set up a Docker network and restart PostGIS on it</li>
+<li>Create an NYC database and import 5 shapefiles using <code>shp2pgsql</code></li>
+<li>Work through sections 6–14 of the PostGIS workshop</li>
+<li>Answer 19 spatial SQL questions</li>
+<li>Submit your answers via Pull Request</li>
+</ul>
+<hr>
+<h2>Tasks</h2>
+<h3>1] Accept the Assignment</h3>
+<p>Click the GitHub Classroom assignment link provided in D2L to get your personal copy of the repository.</p>
+<h3>2] Create the gist415 Docker Network</h3>
+<pre style="white-space: pre-wrap; word-break: break-word;">docker network create gist415</pre>
+<p>This shared network allows multiple containers to communicate with each other by hostname. If you see "network already exists," that is fine.</p>
+<h3>3] Restart PostGIS on the Network</h3>
+<p>Stop any running PostGIS containers, then start a new one with the network and a name. Replace <code>$DATA_DIR</code> with your data directory path from Assignment 5-0:</p>
+<pre style="white-space: pre-wrap; word-break: break-word;">docker run -d \
+  -p 25432:5432 \
+  -e POSTGRES_PASSWORD=postgres \
+  -v $DATA_DIR/postgres_data/data:/var/lib/postgresql/data \
+  --network gist415 \
+  --name postgis \
+  postgis/postgis</pre>
+<p>The <code>--name postgis</code> sets the container's hostname on the network — other containers will use <code>postgis</code> as the address to connect to this database.</p>
+<h3>4] Download the NYC Workshop Data</h3>
+<p>Download the NYC PostGIS workshop dataset from the course resources or from: <a href="https://github.com/ua-gist-open-source/postgis-workshops">github.com/ua-gist-open-source/postgis-workshops</a></p>
+<p>Unzip the data. Note the path to the <code>data/</code> folder — you will need it in the import commands below. <strong>Do not save this inside your PostGIS volume directory.</strong></p>
+<h3>5] Create the NYC Database and Enable PostGIS</h3>
+<p>In PgAdmin, right-click <strong>Databases</strong> → <strong>Create → Database</strong> → name it <code>nyc</code>.</p>
+<p>Connect to the <code>nyc</code> database, open the Query Tool, and run:</p>
+<pre style="white-space: pre-wrap; word-break: break-word;">CREATE EXTENSION postgis;</pre>
+<h3>6] Import the NYC Shapefiles</h3>
+<p>Run each command below in your terminal. Replace <code>$DATA_PATH</code> with the full path to the unzipped data folder (e.g., <code>C:/Users/yourname/Downloads/postgis-workshop/data</code>):</p>
+<pre style="white-space: pre-wrap; word-break: break-word;">docker run --network gist415 -v $DATA_PATH:/data --entrypoint sh postgis/postgis \
+  -c "shp2pgsql -s 26918 -c -g geom /data/nyc_census_blocks.shp public.nyc_census_blocks | psql -h postgis -U postgres -d nyc"
+
+docker run --network gist415 -v $DATA_PATH:/data --entrypoint sh postgis/postgis \
+  -c "shp2pgsql -s 26918 -c -g geom /data/nyc_homicides.shp public.nyc_homicides | psql -h postgis -U postgres -d nyc"
+
+docker run --network gist415 -v $DATA_PATH:/data --entrypoint sh postgis/postgis \
+  -c "shp2pgsql -s 26918 -c -g geom /data/nyc_neighborhoods.shp public.nyc_neighborhoods | psql -h postgis -U postgres -d nyc"
+
+docker run --network gist415 -v $DATA_PATH:/data --entrypoint sh postgis/postgis \
+  -c "shp2pgsql -s 26918 -c -g geom /data/nyc_streets.shp public.nyc_streets | psql -h postgis -U postgres -d nyc"
+
+docker run --network gist415 -v $DATA_PATH:/data --entrypoint sh postgis/postgis \
+  -c "shp2pgsql -s 26918 -c -g geom /data/nyc_subway_stations.shp public.nyc_subway_stations | psql -h postgis -U postgres -d nyc"</pre>
+<p>Verify the import in PgAdmin by expanding the <code>nyc</code> database → Schemas → public → Tables. You should see all five tables.</p>
+<h3>7] Work Through the Workshop and Answer the Questions</h3>
+<p>Open the workshop at: <strong><a href="https://ua-gist-open-source.github.io/postgis-workshops/postgis-intro/">ua-gist-open-source.github.io/postgis-workshops/postgis-intro/</a></strong></p>
+<p>Read Sections 6–14. Use the <strong>Query Tool</strong> in PgAdmin to write and execute each query. Save your answers in a file named <code>answers.md</code> in your repository.</p>
+<p><strong>Simple SQL Exercises (Section 8)</strong></p>
+<ol>
+<li>What is the Asian population of New York City?</li>
+<li>What is the population of Manhattan?</li>
+<li>For each borough, what percentage of the population is Black?</li>
+</ol>
+<p><strong>Geometry Exercises (Section 10)</strong></p>
+<ol>
+<li>What is the area of the New Brighton neighborhood?</li>
+<li>What is the area of the Bronx in acres?</li>
+<li>How many census blocks do NOT have a hole in them?</li>
+<li>What is the total length of streets in miles?</li>
+<li>How long is 5th Ave?</li>
+<li>What is the JSON representation of the boundary of Soho?</li>
+<li>How many polygons are in the Coney Island multipolygon?</li>
+<li>What are the 5 longest roads in NYC?</li>
+</ol>
+<p><strong>Spatial Relationships Exercises (Section 12)</strong></p>
+<ol>
+<li>What is the geometry value for the street named S Oxford St?</li>
+<li>What neighborhood and borough is S Oxford St in?</li>
+<li>What streets does S Oxford St join with?</li>
+<li>Approximately how many people live within 50 meters of S Oxford St?</li>
+</ol>
+<p><strong>Spatial Joins Exercises (Section 14)</strong></p>
+<ol>
+<li>What subway stations are in East Village? What route?</li>
+<li>What neighborhoods are served by the 4 train?</li>
+<li>How many people live in the Financial District?</li>
+<li>What are the population densities (people/km²) of East Village and West Village?</li>
+</ol>
+<h3>8] Submit via Pull Request</h3>
+<ol>
+<li>Create a branch named <code>postgis</code></li>
+<li>Add your <code>answers.md</code></li>
+<li>Commit with message: <code>Add PostGIS intro answers</code></li>
+<li>Open a Pull Request from <code>postgis</code> → <code>main</code></li>
+</ol>
+<hr>
+<h2>Final Checklist</h2>
+<ul style="list-style: none; padding-left: 0;">
+<li><input type="checkbox" > <code>answers.md</code> with answers to all 19 questions <strong>(38 points — 2 pts each)</strong></li>
+<li><input type="checkbox" > Pull Request open from <code>postgis</code> → <code>main</code> <strong>(2 points)</strong></li>
+</ul>
+<p><strong>Total: 40 Points</strong></p>
+<hr>
+<h2>Repository Contents</h2>
+<p><strong>Provided in the template when you accept the assignment:</strong></p>
+<pre style="white-space: pre-wrap; word-break: break-word;">    ├── README.md                ← assignment reference
+    ├── CHEAT.md                 ← PostGIS SQL cheat sheet — use this!
+    ├── installing.md            ← environment setup notes
+    ├── Dockerfile               ← container setup reference
+    ├── scripts/populate_nyc.sh  ← helper script for NYC data import
+    └── screenshots/             ← 19 reference screenshots for the workshop steps</pre>
+<p>**Files you create/modify on your <code>postgis</code> branch:**</p>
+<pre style="white-space: pre-wrap; word-break: break-word;">    └── answers.md  ← answers to all 19 spatial SQL questions</pre>
+<hr>
+<h2>Submission</h2>
+<p>Submit the URL of your Pull Request in the D2L submission folder.</p>
+</div>
+<script src="https://coursemaker.arizona.edu/sites/default/files/shared/CourseMaker/Assets/Scripts/custom-script.js"></script>
+</body>
+</html>

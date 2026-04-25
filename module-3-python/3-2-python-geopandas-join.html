@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructions for Assignment 3-2: Spatial Python with GeoPandas — Spatial Join</title>
+    <link rel="stylesheet" href="https://coursemaker.arizona.edu/sites/default/files/shared/CourseMaker/Assets/Stylesheets/main-styles.css">
+</head>
+<body>
+<div class="uacm-container">
+<h1 class="uacm-text-center">Instructions for Assignment 3-2: Spatial Python with GeoPandas — Spatial Join</h1>
+
+<h2>Overview</h2>
+<p>In Assignment 2-2 you performed a spatial join in QGIS using a graphical interface. In this assignment you will reproduce that exact same analysis entirely in Python using <code>geopandas</code>. This reveals a crucial insight: GIS operations are not magic built into desktop applications — they are algorithms that can be expressed in code, automated, and applied to thousands of files without human interaction. A Python spatial join that takes 10 lines of code can process a million features overnight; the QGIS version requires manual interaction every time.</p>
+<p><strong>You will:</strong></p>
+<ul>
+<li>Download NYC borough and street pavement rating shapefiles</li>
+<li>Write a complete Python script performing the spatial join</li>
+<li>Summarize mean pavement ratings by borough</li>
+<li>Produce a choropleth map</li>
+<li>Submit your script and a screenshot</li>
+</ul>
+<hr>
+<h2>Tasks</h2>
+<h3>1] Accept the Assignment</h3>
+<p>Click the GitHub Classroom assignment link provided in D2L to get your personal copy of the repository.</p>
+<h3>2] Download the Data</h3>
+<p>Download and extract the following two datasets (the same ones used in the QGIS tutorial):</p>
+<ul>
+<li><strong>NYC Boroughs:</strong> <a href="http://www.qgistutorials.com/downloads/nybb_19a.zip">qgistutorials.com/downloads/nybb_19a.zip</a></li>
+<li><strong>Street Pavement Ratings:</strong> <a href="http://www.qgistutorials.com/downloads/V_SSS_SEGMENTRATING_1.zip">qgistutorials.com/downloads/V_SSS_SEGMENTRATING_1.zip</a></li>
+</ul>
+<p>Extract both zip files. Note the full path to each <code>.shp</code> file — you will need these paths in your script.</p>
+<h3>3] Write <code>spatial_join.py</code></h3>
+<p>Open Spyder (from the <code>geo37</code> environment). Create a new file named <code>spatial_join.py</code> and write your script following the steps below. Run each section as you write it and inspect results in the Variable Explorer.</p>
+<p><strong>Step 1 — Import Libraries</strong></p>
+<pre style="white-space: pre-wrap; word-break: break-word;">import geopandas
+import matplotlib.pyplot as plt</pre>
+<p><strong>Step 2 — Load and Explore the Data</strong></p>
+<pre style="white-space: pre-wrap; word-break: break-word;">nybb = geopandas.read_file('/path/to/nybb_19a/nybb.shp')
+print(nybb)
+nybb.plot()
+plt.show()
+
+vss = geopandas.read_file('/path/to/V_SSS_SEGMENTRATING_1/dot_V_SSS_SEGMENTRATING_1_20190129.shp')
+print(vss)
+vss.plot()
+plt.show()</pre>
+<p>Update the paths to match where you saved the data.</p>
+<p><strong>Step 3 — Filter Out Unrated Streets</strong></p>
+<pre style="white-space: pre-wrap; word-break: break-word;">print(vss['RatingWord'].unique())
+vss_sub = vss[vss['RatingWord'] != 'NR']
+print(f"Original: {vss.shape[0]} rows, Filtered: {vss_sub.shape[0]} rows")</pre>
+<p><strong>Step 4 — Perform the Spatial Join</strong></p>
+<pre style="white-space: pre-wrap; word-break: break-word;">nybb_with_vss = geopandas.sjoin(nybb, vss_sub, how='inner', predicate='intersects')
+print(nybb_with_vss.head())</pre>
+<blockquote style="border-left: 4px solid #ccc; margin: 1em 0; padding: 0.5em 1em; background: #f9f9f9;">
+<p><strong>Note:</strong> Use <code>predicate='intersects'</code> — not <code>op='intersects'</code>. The <code>op</code> parameter was deprecated in geopandas 0.10 and removed in 1.0.</p>
+</blockquote>
+<p><strong>Step 5 — Summarize Mean Rating by Borough</strong></p>
+<pre style="white-space: pre-wrap; word-break: break-word;">mean_rating_by_boro = nybb_with_vss.groupby(['BoroCode'])['Rating_B'].mean()
+print(mean_rating_by_boro)</pre>
+<p><strong>Step 6 — Join Summary Back and Plot</strong></p>
+<pre style="white-space: pre-wrap; word-break: break-word;">nybb_with_mean_ratings = nybb.merge(mean_rating_by_boro, on='BoroCode')
+nybb_with_mean_ratings.plot(column='Rating_B', legend=True)
+plt.title('Mean Pavement Rating by NYC Borough')
+plt.show()</pre>
+<h3>4] Take a Screenshot</h3>
+<p>After your final choropleth map appears, take a full screenshot of your Spyder workspace showing the code, the map plot, and ideally the Variable Explorer. Save it as <code>spatial_join.png</code>.</p>
+<h3>5] Submit via Pull Request</h3>
+<ol>
+<li>Create a branch named <code>geopandas-join</code></li>
+<li>Add <code>spatial_join.py</code> and <code>spatial_join.png</code> to the repository</li>
+<li>Commit with message: <code>Add spatial join script and screenshot</code></li>
+<li>Open a Pull Request from <code>geopandas-join</code> → <code>main</code></li>
+</ol>
+<hr>
+<h2>Final Checklist</h2>
+<ul style="list-style: none; padding-left: 0;">
+<li><input type="checkbox" > <code>spatial_join.py</code> — complete, runnable script that performs all 6 steps <strong>(20 points)</strong></li>
+<li><input type="checkbox" > <code>spatial_join.png</code> — Spyder screenshot showing the final choropleth map <strong>(20 points)</strong></li>
+</ul>
+<p><strong>Total: 40 Points</strong></p>
+<hr>
+<h2>Repository Contents</h2>
+<p><strong>Provided in the template when you accept the assignment:</strong></p>
+<pre style="white-space: pre-wrap; word-break: break-word;">    ├── README.md              ← assignment reference
+    ├── LICENSE                ← MIT license
+    └── software-setup-win.md  ← Windows-specific setup notes</pre>
+<p>**Files you create/modify on your <code>geopandas-join</code> branch:**</p>
+<pre style="white-space: pre-wrap; word-break: break-word;">    ├── spatial_join.py   ← complete script performing all 6 steps
+    └── spatial_join.png  ← Spyder screenshot with final choropleth map</pre>
+<hr>
+<h2>Submission</h2>
+<p>Submit the URL of your Pull Request in the D2L submission folder.</p>
+</div>
+<script src="https://coursemaker.arizona.edu/sites/default/files/shared/CourseMaker/Assets/Scripts/custom-script.js"></script>
+</body>
+</html>
